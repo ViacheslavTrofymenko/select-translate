@@ -1,0 +1,15 @@
+{
+  "name": "select-translate",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Translate selected text in any app with a hotkey, powered by Claude Code",
+  "license": "MIT",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

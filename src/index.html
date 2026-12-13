@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select Translate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <button id="pin" class="icon-btn" aria-pressed="false" title="Keep open when switching to another window">
+      <svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+    </button>
+    <div class="langs">
+      <span class="chip source">Auto-detect</span>
+      <svg class="lang-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+      <label class="chip target" title="Translate into">
+        <select id="target" aria-label="Translate into"></select>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+    <div class="actions">
+      <button id="theme" class="icon-btn" title="Theme (Ctrl+T)">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <button id="retry" class="icon-btn" title="Translate again (Ctrl+R)">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+      </button>
+      <button id="open-settings" class="icon-btn" title="Settings">
+        <svg viewBox="0 0 24 24"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="page-content" class="page" hidden>
+      <div class="translation-card">
+        <div id="loading" class="loading"><span class="spinner"></span><span>Translating…</span></div>
+        <div id="translation" class="translation" dir="auto"></div>
+      </div>
+      <details class="original-card">
+        <summary>Original</summary>
+        <div id="original" class="original" dir="auto"></div>
+      </details>
+    </section>
+
+    <section id="page-error" class="page status error" hidden>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <h2>Translation failed</h2>
+      <p id="error-message"></p>
+      <button id="error-retry" class="btn primary pill">Retry</button>
+    </section>
+
+    <section id="page-empty" class="page status" hidden>
+      <svg viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-2 2M19 3a2 2 0 0 1 2 2M21 19a2 2 0 0 1-2 2M5 21a2 2 0 0 1-2-2M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1"/><path d="M8 12h8"/></svg>
+      <h2>No text selected</h2>
+      <p id="empty-hint"></p>
+      <p id="empty-note" class="note"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <kbd>Enter</kbd><span class="hint">copy and close</span>
+    <kbd>Esc</kbd><span class="hint">close</span>
+    <span class="spacer"></span>
+    <button id="copy" class="btn primary" title="Copy translation">
+      <svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      Copy
+    </button>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="settings">
+    <form id="settings-form">
+      <h2>Settings</h2>
+      <label class="field">
+        <span>Translate into</span>
+        <select id="s-target"></select>
+      </label>
+      <label class="field">
+        <span>If the text is already in that language, translate into</span>
+        <select id="s-fallback"></select>
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <select id="s-model">
+          <option value="haiku">Haiku: fastest</option>
+          <option value="sonnet">Sonnet: better quality, slower</option>
+          <option value="opus">Opus: best quality, slowest</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Theme</span>
+        <select id="s-theme">
+          <option value="system">Follow system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <label class="field" id="field-hotkey">
+        <span>Shortcut</span>
+        <input id="s-hotkey" readonly placeholder="Press a key combination">
+      </label>
+      <p id="hotkey-note" class="note"></p>
+      <label class="field check" id="field-autostart">
+        <input type="checkbox" id="s-autostart">
+        <span>Launch at login, so the shortcut always works</span>
+      </label>
+      <p id="settings-error" class="error-text"></p>
+      <div class="dialog-actions">
+        <button type="button" id="s-cancel" class="btn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

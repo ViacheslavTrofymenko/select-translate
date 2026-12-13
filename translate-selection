@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# Launcher: runs the translator with the system Python, which has GTK 4 and libadwaita
-# (not a pyenv/venv version from PATH). --print: translate to the terminal, no window.
-here="$(dirname "$(readlink -f "$0")")"
-exec /usr/bin/python3 -I "$here/select_translate.py" "$@"

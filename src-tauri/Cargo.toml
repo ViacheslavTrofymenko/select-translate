@@ -1,0 +1,36 @@
+[package]
+name = "select-translate"
+version = "2.0.0"
+description = "Translate selected text in any app with a hotkey, powered by Claude Code"
+license = "MIT"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "select_translate_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = ["tray-icon"] }
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-window-state = "2.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Windows and macOS: the app itself owns the global hotkey and reads the selection by
+# simulating the copy shortcut. On Linux the desktop's shortcut launches the app instead.
+[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-autostart = "2.7"
+arboard = "3"
+enigo = "0.6"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
