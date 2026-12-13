@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Лаунчер: запускает переводчик системным Python, где есть GTK 4 и libadwaita
-# (а не pyenv/venv-версией из PATH). Флаг --print: перевод в терминал без окон.
+# Launcher: runs the translator with the system Python, which has GTK 4 and libadwaita
+# (not a pyenv/venv version from PATH). --print: translate to the terminal, no window.
 here="$(dirname "$(readlink -f "$0")")"
 exec /usr/bin/python3 -I "$here/select_translate.py" "$@"

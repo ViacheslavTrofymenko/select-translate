@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Удаляет горячую клавишу и ссылку в ~/.local/bin. Папка проекта остаётся.
+# Removes the hotkey and the ~/.local/bin link. The project folder stays.
 set -euo pipefail
 
 SCHEMA=org.gnome.settings-daemon.plugins.media-keys
@@ -12,4 +12,4 @@ gsettings set $SCHEMA custom-keybindings "$new"
 gsettings reset-recursively "$SCHEMA.custom-keybinding:$KEY_PATH" 2>/dev/null || true
 
 rm -f "$HOME/.local/bin/translate-selection"
-echo "Удалено"
+echo "Removed"

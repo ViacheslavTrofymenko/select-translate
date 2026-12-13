@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Устанавливает translate-selection и назначает горячую клавишу в GNOME.
-# Повторный запуск безопасен: ничего не дублируется.
+# Installs translate-selection and assigns a GNOME hotkey.
+# Safe to re-run: nothing gets duplicated.
 set -euo pipefail
 
 BINDING="${1:-<Super>t}"
@@ -25,8 +25,8 @@ if [[ "$current" != *"$KEY_PATH"* ]]; then
   gsettings set $SCHEMA custom-keybindings "$new"
 fi
 
-gsettings set "$REL" name "Перевод выделенного текста"
+gsettings set "$REL" name "Translate selected text"
 gsettings set "$REL" command "$DEST"
 gsettings set "$REL" binding "$BINDING"
 
-echo "Готово: $DEST, горячая клавиша $BINDING"
+echo "Done: $DEST, hotkey $BINDING"
