@@ -254,18 +254,27 @@ function hideWindow() {
 
 // Like other pop-up translators: clicking another window hides this one unless it is
 // pinned. Hiding is delayed, because resizing the window can briefly take focus away.
+// On Linux the language drop-down opens as a separate popup window, which also takes
+// focus away from this one: never hide while it is open.
+let dropdownOpen = false;
+
+function keepOpen() {
+  return pinned() || dropdownOpen || $("settings").open;
+}
+
 function onFocusChanged(focused) {
   if (focused) {
     wasFocused = true;
+    dropdownOpen = false; // focus comes back when the drop-down closes
     cancelAutoHide();
-  } else if (wasFocused && !pinned() && !$("settings").open && !hideTimer) {
+  } else if (wasFocused && !keepOpen() && !hideTimer) {
     hideTimer = setTimeout(autoHideTick, AUTO_HIDE_DELAY_MS);
   }
 }
 
 function autoHideTick() {
   hideTimer = null;
-  if (document.hasFocus() || pinned() || $("settings").open) return;
+  if (document.hasFocus() || keepOpen()) return;
   if (Date.now() - lastResize < RESIZE_GRACE_MS) {
     hideTimer = setTimeout(autoHideTick, AUTO_HIDE_DELAY_MS);
     return;
@@ -387,7 +396,13 @@ async function init() {
   $("error-retry").addEventListener("click", () => translate(source));
   $("open-settings").addEventListener("click", openSettings);
   $("copy").addEventListener("click", () => copy(false));
+  $("target").addEventListener("mousedown", () => { dropdownOpen = true; });
+  $("target").addEventListener("keydown", (e) => {
+    if ([" ", "Enter", "ArrowDown", "ArrowUp"].includes(e.key)) dropdownOpen = true;
+  });
   $("target").addEventListener("change", async () => {
+    dropdownOpen = false;
+    $("target").blur();
     await saveSettings({ ...settings, targetLang: $("target").value });
     if (source) translate(source);
   });
