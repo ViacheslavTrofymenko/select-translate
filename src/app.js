@@ -435,8 +435,15 @@ function mockApi() {
   const emit = (name, payload) => (handlers[name] || []).forEach((cb) => cb({ payload }));
   const sample = "Large language models can translate text between many languages, " +
     "keeping the tone and formatting of the original.";
-  const translated = "Большие языковые модели умеют переводить текст между многими языками, " +
-    "сохраняя тон и форматирование оригинала.";
+  const samples = {
+    ru: "Большие языковые модели умеют переводить текст между многими языками, " +
+      "сохраняя тон и форматирование оригинала.",
+    es: "Los grandes modelos de lenguaje pueden traducir texto entre muchos idiomas, " +
+      "conservando el tono y el formato del original.",
+    de: "Große Sprachmodelle können Texte zwischen vielen Sprachen übersetzen " +
+      "und dabei Ton und Formatierung des Originals bewahren.",
+  };
+  const translated = samples[params.get("target")] || samples.ru;
   let pending = params.get("state") === "empty" ? "" : sample;
   let mockSettings = {
     targetLang: params.get("target") || "ru", fallbackLang: "", model: "haiku",

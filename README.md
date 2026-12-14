@@ -1,5 +1,9 @@
 # Select Translate
 
+![Select Translate in light and dark themes](docs/screenshot.png)
+
+**[⬇ Download for Windows, macOS and Linux](https://github.com/ViacheslavTrofymenko/select-translate/releases/latest)**
+
 Select text in any app, press a hotkey and read the translation in a small pop-up window.
 Works on **Windows, macOS and Linux**, translates **from any language into 46 languages**.
 Translation is done by Claude through [Claude Code](https://claude.com/claude-code) (`claude -p`) on your Claude subscription, with no separate API billing and no API key stored in the app.
